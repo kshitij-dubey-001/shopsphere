@@ -1,0 +1,143 @@
+/* Tailwind v4: this single import turns on all Tailwind utilities. */
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   ShopSphere design tokens (blue + white + dark navy palette).
+   In Tailwind v4, colors are declared here with @theme and are
+   automatically available as utilities: bg-navy-900, text-brand-600...
+   --------------------------------------------------------------- */
+@theme {
+  /* Dark navy scale – headers, footer, hero */
+  --color-navy-950: #061224;
+  --color-navy-900: #0a1b31;
+  --color-navy-800: #10263f;
+  --color-navy-700: #17324f;
+
+  /* Brand blue scale – buttons, links, accents */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+}
+
+/* ── Small custom animations ─────────────────────────────────── */
+
+/* Animated gradient sweep (flash-sale strip + gradient headings) */
+@keyframes ss-gradient-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+.ss-animated-gradient {
+  background-image: linear-gradient(90deg, #1d4ed8, #7c3aed, #db2777, #f59e0b, #1d4ed8);
+  background-size: 300% 100%;
+  animation: ss-gradient-pan 6s linear infinite;
+}
+.ss-gradient-text {
+  background-image: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6, #fbbf24, #60a5fa);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ss-gradient-pan 8s linear infinite;
+}
+
+/* Drifting background blobs (upgrade banner) */
+@keyframes ss-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(35px, -25px) scale(1.1); }
+  66% { transform: translate(-25px, 18px) scale(0.94); }
+}
+.ss-drift { animation: ss-drift 14s ease-in-out infinite; }
+.ss-drift-slow { animation: ss-drift 20s ease-in-out infinite reverse; }
+
+/* Light sweep across buttons on hover */
+.ss-shine { position: relative; overflow: hidden; }
+.ss-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-130%);
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+  transition: transform 0.9s ease;
+}
+.ss-shine:hover::after { transform: translateX(130%); }
+
+/* Gentle up/down float (product photos on the upgrade banner) */
+@keyframes ss-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.ss-float { animation: ss-float 3.5s ease-in-out infinite; }
+
+/* ── Toast popups ─────────────────────────────────────────── */
+@keyframes ss-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Confetti rain for the order-confirmation party ───────── */
+@keyframes ss-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) rotate(0deg) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) rotate(20deg) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(170px) rotate(360deg) scale(0.9);
+  }
+}
+
+/* ── Scroll reveal ──────────────────────────────────────────────
+   Elements with class "reveal" start hidden and fade up when
+   they enter the viewport (IntersectionObserver adds .reveal-visible).
+   ---------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Base styles applied to every page */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-navy-900);
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
