@@ -1,3 +1,4 @@
+<img width="1892" height="967" alt="image" src="https://github.com/user-attachments/assets/2333a477-2d75-4e7f-b577-db4884c46f29" />
 # ShopSphere – World of Shopping
 
 A complete full-stack e-commerce platform: browse products, cart, checkout,
